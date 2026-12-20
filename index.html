@@ -2383,14 +2383,15 @@ function processParsedRows(rows){
   var map = {};
   headers.forEach(function(h, i){
     if (h === "type" || h === "project type" || h === "projecttype" || h === "project style" || h.includes("project style")) map.projectType = i;
-    else if (h.includes("organization") || h === "name" || h.includes("project name")) map.name = i;
+    else if (h.includes("name") || h.includes("organization")) map.name = i;
     else if (h.includes("category")) map.category = i;
-    else if (h.includes("feature") || h.includes("post link")) map.featureLink = i;
+    else if (h.includes("post link") || h.includes("feature")) map.featureLink = i;
     else if (h.includes("primary link") || h.includes("primarylink") || h.includes("website") || h.includes("project link")) map.websiteLink = i;
     else if (h.includes("apply")) map.applyLink = i;
-    else if (h.includes("logo") || h.includes("profile pic")) map.logo = i;
+    else if (h.includes("profile pic")) map.profilePic = i;
+    else if (h.includes("logo")) map.logo = i;
     else if (h.includes("status")) map.status = i;
-    else if (h.includes("description") || h === "about") map.desc = i;
+    else if (h === "about" || h.includes("description")) map.desc = i;
     else if (h.includes("keyword")) map.keywords = i;
     else if (h.includes("instagram")) map.igLink = i;
     else if (h.includes("leadership")) map.roleLeadership = i;
@@ -2402,7 +2403,7 @@ function processParsedRows(rows){
     var g = function(k){ return (map[k] != null && c[map[k]] != null) ? String(c[map[k]]).trim() : ""; };
     var name = g("name");
     var status = g("status").toLowerCase();
-    if (!name || status === "pending" || status === "rejected" || status === "archived") return null;
+    if (!name || (status !== "accepted" && status !== "approved" && status !== "featured")) return null;
 
     var openRoles = { leadership: false, creative: false, volunteer: false };
     var roleLabels = [];
@@ -2411,13 +2412,13 @@ function processParsedRows(rows){
     var cVal = g("roleCreative"); if (cVal){ openRoles.creative = true; roleLabels.push("Creative"); roleDetails.push({ type: "Creative", text: cVal }); }
     var vVal = g("roleVolunteer"); if (vVal){ openRoles.volunteer = true; roleLabels.push("Volunteer"); roleDetails.push({ type: "Volunteer", text: vVal }); }
 
-    var rawLogo = g("logo");
+    var rawLogo = (map.profilePic != null) ? g("profilePic") : g("logo");
     var primaryUrl = safeURL(g("websiteLink"));
     var igUrl = safeURL(g("igLink"));
- if (primaryUrl && /instagram\.com\//i.test(primaryUrl)){
-    if (!igUrl) igUrl = primaryUrl;
-    primaryUrl = "";
-  }
+    if (primaryUrl && /instagram\.com\//i.test(primaryUrl)){
+      if (!igUrl) igUrl = primaryUrl;
+      primaryUrl = "";
+    }
 
     return {
       id: "live_" + idx + "_" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
@@ -2438,14 +2439,14 @@ function processParsedRows(rows){
     };
   }).filter(Boolean).reverse();
 
-  if (liveOrgs.length > 0){
-    dirState.allOrgs = liveOrgs;
-    window.GLOBAL_ORGS = liveOrgs;
-    populateCategories();
-    applyFilters();
-    renderMarquee(liveOrgs.slice(0, 20));
-    updateCategoryPanel();
-  }
+  var baseOrgs = INITIAL_DATABASE.map(transformRawOrg).reverse();
+  var mergedOrgs = liveOrgs.concat(baseOrgs);
+  dirState.allOrgs = mergedOrgs;
+  window.GLOBAL_ORGS = mergedOrgs;
+  populateCategories();
+  applyFilters();
+  renderMarquee(mergedOrgs.slice(0, 20));
+  updateCategoryPanel();
 }
 
 window.loadFromPaste = function(){
@@ -2460,7 +2461,7 @@ window.loadFromPaste = function(){
 };
 
 /* GOOGLE SHEETS LIVE SYNC */
-var LIVE_SHEET_ID = "1tmoguA1WFW2NR9FxCiUrhnoeGVxbMgEQ4lF9zeQtgGM";
+var LIVE_SHEET_ID = "1BzlVg-30DXbhcR4BH6HWtbra53bAxkh616GneufWIAI";
 
 function fetchSheetCSV(){
   var csvUrl = "https://docs.google.com/spreadsheets/d/" + LIVE_SHEET_ID + "/gviz/tq?tqx=out:csv";
