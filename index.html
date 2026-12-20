@@ -1882,15 +1882,13 @@ window.handleInsiteSubmit = async function(e){
     errorMsg.style.display = "inline";
     return;
   }
-
- if (!primaryLink.startsWith("@") && !/^https?:\/\//i.test(primaryLink)){
+if (!primaryLink.startsWith("@") && !/^https?:\/\//i.test(primaryLink)){
     if (primaryLink.indexOf(".") !== -1){
       primaryLink = "https://" + primaryLink;
     } else if (activeFormBranch === "org"){
       primaryLink = "@" + primaryLink;
     }
   }
-
   var formattedIg = "";
   if (ig){
     formattedIg = ig.startsWith("@") ? ig : ("@" + ig);
