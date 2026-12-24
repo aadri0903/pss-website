@@ -1868,10 +1868,10 @@ var FORM_BRANCHES = {
     primaryLinkPh: "@yourproject or https://instagram.com/yourproject",
     showOptionalIg: false,
     catLabel: 'Which category does your organization fall under? <span style="color:var(--brand-red);">*</span>',
-    q1Label: 'Tell us about your project! What inspired you to create it? <span class="form-label-red">Please try to keep your response 2-3 sentences long.</span> <span style="color:var(--brand-red);">*</span>',
-    q1Ph: "Share the founding story or personal spark behind your initiative…",
-    q2Label: 'What does your project do, and what impact are you hoping to create? <span class="form-label-red">Please try to keep your response 2-3 sentences long.</span> <span style="color:var(--brand-red);">*</span>',
-    q2Ph: "Describe the mission, who you serve, and your future goals…",
+    q1Label: 'Tell us about your project! What does it do? <span class="form-label-red">Please try to keep your response 2-3 sentences long.</span> <span style="color:var(--brand-red);">*</span>',
+    q1Ph: "Describe what your project does, who you serve, and the impact you hope to create…",
+    q2Label: 'What inspired you to create it? <span class="form-label-red">Please try to keep your response 2-3 sentences long.</span> <span style="color:var(--brand-red);">*</span>',
+    q2Ph: "Share the founding story or personal spark behind your initiative…",
     q3Label: 'How can people get involved or support your project? (ex. Follow, volunteer, recruit a team, apply, purchase, read, donate, join, etc.). <span class="form-label-red">Feel free to include your application link here, or, tell us where we can find it</span> (ex. Instagram bio, Linktree). <span style="color:var(--brand-red);">*</span>',
     q3Ph: "Tell students where and how they can participate, join your team, or find your links…",
     uploadLabel: "OPTIONAL: Attach your logo/symbol. This goes on the cover of your post and your directory card on this website."
@@ -1884,10 +1884,10 @@ var FORM_BRANCHES = {
     primaryLinkPh: "https://yourproject.com",
     showOptionalIg: true,
     catLabel: 'Which category does your project fall under? <span style="color:var(--brand-red);">*</span>',
-    q1Label: 'What did you build or create, and what inspired you to start it? <span class="form-label-red">(2–3 sentences)</span> <span style="color:var(--brand-red);">*</span>',
-    q1Ph: "Share what you built and the problem or curiosity that sparked it…",
-    q2Label: 'How does it work, and what problem or goal does it focus on? <span class="form-label-red">(2–3 sentences)</span> <span style="color:var(--brand-red);">*</span>',
-    q2Ph: "Explain how your project works, who it helps, or the goal behind it…",
+    q1Label: 'Tell us about your project! What does it do? <span class="form-label-red">(2–3 sentences)</span> <span style="color:var(--brand-red);">*</span>',
+    q1Ph: "Explain what you built, how it works, and who it helps…",
+    q2Label: 'What inspired you to create it? <span class="form-label-red">(2–3 sentences)</span> <span style="color:var(--brand-red);">*</span>',
+    q2Ph: "Share the problem or curiosity that sparked your project…",
     q3Label: 'Where can people check it out, try it, or support it? <span class="form-label-red">(Drop a link to your app, website, GitHub, paper, video, or portfolio—and feel free to mention if you’re looking for beta testers, users, or collaborators!)</span> <span style="color:var(--brand-red);">*</span>',
     q3Ph: "Drop your link and let people know how they can try it out or collaborate…",
     uploadLabel: "OPTIONAL: Attach a logo, cover, or project screenshot. This goes on your spotlight post and directory card."
@@ -1997,8 +1997,8 @@ window.handleInsiteSubmit = async function(e){
   var primaryLink = document.getElementById("form-primary-link").value.trim();
   var ig = activeFormBranch === "project" ? document.getElementById("form-ig").value.trim() : "";
   var cat = document.getElementById("form-selected-category").value.trim();
-  var inspiration = document.getElementById("form-inspiration").value.trim();
-  var impact = document.getElementById("form-impact").value.trim();
+  var impact = document.getElementById("form-inspiration").value.trim();
+  var inspiration = document.getElementById("form-impact").value.trim();
   var involvement = document.getElementById("form-involvement").value.trim();
   var logoUrl = document.getElementById("form-logo-url").value.trim();
 
