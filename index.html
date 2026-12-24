@@ -865,7 +865,120 @@
     border-color: var(--ink);
     background: var(--surface-pill);
   }
-
+/* FOUNDER SPOTLIGHTS */
+  .founders-grid{
+    display: flex;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .founder-spotlight-card{
+    width: 320px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .founder-spotlight-card:hover{
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 28px rgba(120, 4, 4, 0.08);
+  }
+  .founder-card-banner{
+    width: 100%;
+    height: 110px;
+    background: var(--surface-card);
+    position: relative;
+    overflow: hidden;
+  }
+  .founder-banner-img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+  }
+  .founder-card-content{
+    padding: 0 20px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .founder-avatar-wrap{
+    position: relative;
+    z-index: 2;
+    margin-top: -40px;
+    margin-bottom: 14px;
+    align-self: flex-start;
+  }
+  .founder-avatar{
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: var(--surface-card);
+    border: 3.5px solid var(--card);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .founder-avatar img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .founder-name-title{
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .founder-bio-text{
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-bottom: 22px;
+    flex-grow: 1;
+  }
+  .founder-card-footer{
+    margin-top: auto;
+  }
+  .founder-action-btn{
+    width: 100%;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 10px 0;
+    border-radius: 999px;
+    text-align: center;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .founder-spotlight-card:hover .founder-action-btn{
+    background: var(--brand-red);
+    color: #FFFFFF;
+  }
+  @media (max-width: 720px){
+    .founders-grid{ justify-content: center; }
+    .founder-spotlight-card{ width: 100%; max-width: 360px; }
+  }
   /* FOOTER */
   footer{ background: var(--surface); padding: 68px 48px 44px; }
   .footer-inner{ max-width: 1224px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 0.65fr 0.65fr auto; gap: 44px; align-items: center; }
@@ -1110,12 +1223,30 @@
 </div>
 
 <!-- ==================== VIEW 2: FOUNDER SPOTLIGHTS ==================== -->
+<!-- ==================== VIEW 2: FOUNDER SPOTLIGHTS ==================== -->
 <div class="app-view" id="view-founders">
-  <main class="wrap tab-page" style="min-height: 80vh; display: flex; align-items: center; justify-content: center;">
-    <p style="font-size: 14px; color: var(--muted); text-align: center;">Coming Soon!</p>
+  <main class="wrap tab-page founders-main">
+    <div class="overview-head">
+      <div class="tab-header-block">
+        <h1 class="page-title">Founder Spotlights</h1>
+        <p class="page-sub">Meet the student leaders turning their passions into action. Read their advice and discover what inspired them to build.</p>
+      </div>
+
+      <div class="overview-head-right">
+        <div class="dir-circled-sparkles" aria-hidden="true">
+          <span class="dir-float-spark-1">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="dir-float-spark-2">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4Z" fill="currentColor"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="founders-grid" id="founders-grid"></div>
   </main>
 </div>
-
 <!-- ==================== VIEW 3: DIRECTORY ==================== -->
 <div class="app-view" id="view-directory">
   <main class="wrap tab-page dir-main">
@@ -2522,7 +2653,112 @@ async function initDirectoryEngine(){
     if (fb && dirState.allOrgs.length === 0) fb.style.display = "block";
   }
 }
+/* ==================== FOUNDER SPOTLIGHTS ==================== */
+function extractFounderDriveId(url){
+  var t = (url || "").trim();
+  var match = t.match(/\/d\/([a-zA-Z0-9_-]{15,})/) ||
+              t.match(/[?&]id=([a-zA-Z0-9_-]{15,})/) ||
+              t.match(/^[a-zA-Z0-9_-]{20,}$/);
+  return match ? (match[1] || match[0]) : null;
+}
 
+function normalizeFounderImgURL(url){
+  if (!url) return "";
+  var trimmed = (url || "").trim();
+  if (!trimmed) return "";
+  if (trimmed.startsWith("data:image")) return trimmed;
+
+  var driveId = extractFounderDriveId(trimmed);
+  if (driveId){
+    return "https://lh3.googleusercontent.com/d/" + driveId + "=w1000";
+  }
+  return safeURL(trimmed);
+}
+
+function handleFounderImgError(img, driveId, fallbackInitial){
+  if (driveId && !img.getAttribute("data-tried-backup")){
+    img.setAttribute("data-tried-backup", "true");
+    img.src = "https://drive.google.com/thumbnail?id=" + driveId + "&sz=w1000";
+    return;
+  }
+  if (fallbackInitial){
+    img.replaceWith(document.createTextNode(fallbackInitial));
+  } else {
+    img.style.display = "none";
+  }
+}
+
+var DEFAULT_FOUNDERS = [
+  {
+    name: "Saanvi Kasala",
+    desc: "Meet Saanvi K., founder of SunProof! With a mission to make sun safety education more accessible, she has grown her initiative to over 2,000 followers and 13+ global chapters.",
+    pfp: "https://drive.google.com/file/d/1yTiwPRG5JTDRT_kO5Lg1SNcFhTvCNsGA/view?usp=drive_link",
+    banner: "https://drive.google.com/file/d/1pu1KdobWBens0ep6tAgq-MDrd4vlOqbR/view?usp=drive_link",
+    pfpPosition: "center 15%",
+    postLink: "https://www.instagram.com/p/DhCMu3FlVyg/?img_index=1"
+  },
+  {
+    name: "Manasvi Patwari",
+    desc: "Meet Manasvi P., the founder of EvoSol Pediatrics! From starting with an idea to building a growing initiative with 30+ active chapters worldwide, her journey is a reminder that you don’t need to have everything figured out to make an impact.",
+    pfp: "https://drive.google.com/file/d/1msZYB90g1axcp2YB7JB6VZjjCB4qtDYe/view?usp=drive_link",
+    banner: "https://drive.google.com/file/d/1_ISEWpOOjoBhLaEnYXGiLh2cwR9TKgVO/view?usp=sharing",
+    pfpPosition: "center 20%",
+    postLink: "https://www.instagram.com/p/Dg831nUlQJw/?img_index=1"
+  }
+];
+
+function renderFounderCards(founders){
+  var grid = document.getElementById("founders-grid");
+  if (!grid) return;
+
+  if (!grid.getAttribute("data-error-listener")){
+    grid.setAttribute("data-error-listener", "true");
+    grid.addEventListener("error", function(e){
+      var img = e.target;
+      if (!img || img.tagName !== "IMG") return;
+      handleFounderImgError(
+        img,
+        img.getAttribute("data-drive-id"),
+        img.getAttribute("data-fallback-initial")
+      );
+    }, true);
+  }
+
+  grid.innerHTML = founders.map(function(f){
+    var pfpSrc = normalizeFounderImgURL(f.pfp || f.profilePicture);
+    var bannerSrc = normalizeFounderImgURL(f.banner || f.bannerPicture);
+    var pfpDriveId = extractFounderDriveId(f.pfp || f.profilePicture);
+    var bannerDriveId = extractFounderDriveId(f.banner || f.bannerPicture);
+    var initEsc = escapeHTML(initials(f.name));
+    var pfpPos = escapeHTML(f.pfpPosition || "center 15%");
+
+    var pfpHTML = pfpSrc
+      ? '<img src="' + escapeHTML(pfpSrc) + '" alt="' + escapeHTML(f.name) + '" style="object-position: ' + pfpPos + ';" referrerpolicy="no-referrer" data-drive-id="' + escapeHTML(pfpDriveId || "") + '" data-fallback-initial="' + initEsc + '">'
+      : initEsc;
+
+    var bannerHTML = bannerSrc
+      ? '<img class="founder-banner-img" src="' + escapeHTML(bannerSrc) + '" alt="" referrerpolicy="no-referrer" data-drive-id="' + escapeHTML(bannerDriveId || "") + '">'
+      : '';
+
+    var linkBtn = f.postLink
+      ? '<a href="' + escapeHTML(safeURL(f.postLink)) + '" target="_blank" rel="noopener" class="founder-action-btn">Read Spotlight Post ↗</a>'
+      : '';
+
+    return '<article class="founder-spotlight-card">' +
+      '<div class="founder-card-banner">' + bannerHTML + '</div>' +
+      '<div class="founder-card-content">' +
+        '<div class="founder-avatar-wrap">' +
+          '<div class="founder-avatar">' + pfpHTML + '</div>' +
+        '</div>' +
+        '<h2 class="founder-name-title">' + escapeHTML(f.name) + '</h2>' +
+        '<p class="founder-bio-text">' + escapeHTML(f.desc || f.description || "") + '</p>' +
+        '<div class="founder-card-footer">' + linkBtn + '</div>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+}
+
+renderFounderCards(DEFAULT_FOUNDERS);
 var initialHash = (window.location.hash || "").replace("#", "") || "home";
 showPage(initialHash);
 initDirectoryEngine();
